@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Application extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'user_id',
+        'type',
+        'leader_name',
+        'leader_nim',
+        'leader_email',
+        'leader_phone',
+        'university',
+        'major',
+        'keahlian',
+        'program_studi',
+        'department_id',
+        'period_start',
+        'period_end',
+        'status',
+        'hrd_note',
+        'surat_permohonan_path',
+        'surat_permohonan_extracted_text',
+        'proposal_path',
+        'proposal_extracted_text',
+    ];
+
+    protected $casts = [
+        'period_start' => 'date',
+        'period_end' => 'date',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function members()
+    {
+        return $this->hasMany(ApplicationMember::class);
+    }
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+}
